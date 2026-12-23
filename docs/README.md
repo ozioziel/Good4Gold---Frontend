@@ -12,6 +12,7 @@ Documentación técnica del proyecto, presentado a Gold4Good 2026 en los desafí
 ## Documentación técnica
 | Documento | Contenido |
 |---|---|
+| [`INFORME_TECNICO.md`](INFORME_TECNICO.md) | Informe técnico completo del proyecto |
 | [`arquitectura.md`](arquitectura.md) | Componentes, flujos de datos y decisiones técnicas |
 | [`modulos.md`](modulos.md) | Funcionamiento de cada espacio de la plataforma |
 | [`api-y-datos.md`](api-y-datos.md) | Rutas del API y modelo de datos |

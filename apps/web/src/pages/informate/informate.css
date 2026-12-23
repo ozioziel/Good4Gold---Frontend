@@ -2,7 +2,7 @@
 .informate {
   position: relative;
   min-height: 100dvh;
-  padding: calc(var(--header-alto) + 6vh) 0 clamp(150px, 22vh, 220px);
+  padding: calc(var(--header-alto) + 4vh) 0 clamp(150px, 22vh, 220px);
   background:
     radial-gradient(60% 40% at 85% 10%, rgb(199 163 84 / 0.1), transparent 70%),
     radial-gradient(50% 40% at 0% 100%, rgb(127 167 132 / 0.16), transparent 70%),
@@ -61,7 +61,7 @@
 /* Temas */
 .temas {
   width: var(--contenedor);
-  margin: 22px auto 0;
+  margin: 18px auto 0;
   display: flex;
   gap: 8px;
   overflow-x: auto;
@@ -92,7 +92,8 @@
 }
 .app[data-tema='claro'] .tema:focus-visible,
 .app[data-tema='claro'] .flecha:focus-visible,
-.app[data-tema='claro'] .visor:focus-visible {
+.app[data-tema='claro'] .carta__accion:focus-visible,
+.app[data-tema='claro'] .carta__fuente:focus-visible {
   outline: 2px solid var(--foco);
   outline-offset: 3px;
 }
@@ -101,118 +102,36 @@
 .visor {
   position: relative;
   z-index: 2;
-  width: min(1180px, calc(100vw - 2 * var(--margen)));
-  margin: 22px auto 0;
+  width: var(--contenedor);
+  margin: 14px auto 0;
+}
+.visor__escena {
   display: grid;
-  grid-template-columns: 56px minmax(0, 1fr) 56px;
-  grid-template-areas:
-    'izq marco der'
-    '. progreso .';
-  align-items: center;
-  column-gap: 18px;
-  row-gap: 16px;
-  outline: none;
+  /* Ambas cartas (la que sale y la que entra) ocupan la misma celda */
+  grid-template-areas: 'carta';
+  padding: 6px 0 18px;
+  overflow-x: clip;
+  overflow-clip-margin: 24px;
   touch-action: pan-y;
-}
-.visor:focus-visible .visor__marco {
-  outline: 2px solid var(--foco);
-  outline-offset: 6px;
-  border-radius: 30px;
-}
-.visor__marco {
-  grid-area: marco;
-  display: grid;
-  min-height: clamp(380px, 52vh, 520px);
-}
-.flecha--izq {
-  grid-area: izq;
-}
-.flecha--der {
-  grid-area: der;
-}
-.visor__progreso {
-  grid-area: progreso;
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: center;
-  gap: 14px;
+  user-select: none;
 }
 .carta {
-  /* Las dos cartas (la que entra y la que sale) ocupan la misma celda. */
-  grid-area: 1 / 1;
+  grid-area: carta;
   display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  grid-template-rows: auto 1fr auto;
+  min-height: clamp(440px, calc(100dvh - var(--header-alto) - 360px), 660px);
   border-radius: 30px;
   background: var(--superficie-clara);
   box-shadow:
     0 1px 0 rgb(255 255 255 / 0.8) inset,
     0 30px 60px -36px rgb(var(--crema-sombra-rgb) / 0.5),
-    0 2px 6px -2px rgb(var(--crema-sombra-rgb) / 0.12);
+    0 2px 8px -2px rgb(var(--crema-sombra-rgb) / 0.12);
   overflow: hidden;
-  will-change: transform, opacity;
-}
-.carta--entra {
-  z-index: 2;
-}
-.carta--sale {
-  z-index: 1;
-  pointer-events: none;
-}
-.carta--entra.carta--dirDer {
-  animation: carta-entra-der 420ms var(--ease-rio) both;
-}
-.carta--entra.carta--dirIzq {
-  animation: carta-entra-izq 420ms var(--ease-rio) both;
-}
-.carta--sale.carta--dirDer {
-  animation: carta-sale-izq 420ms var(--ease-rio) both;
-}
-.carta--sale.carta--dirIzq {
-  animation: carta-sale-der 420ms var(--ease-rio) both;
-}
-/* La ilustración llega un instante después: el cambio se lee como una página que pasa. */
-.carta--entra .ilus {
-  animation: ilus-sube 520ms 80ms var(--ease-rio) both;
-}
-@keyframes carta-entra-der {
-  from {
-    opacity: 0;
-    transform: translateX(64px) scale(0.985);
-  }
-}
-@keyframes carta-entra-izq {
-  from {
-    opacity: 0;
-    transform: translateX(-64px) scale(0.985);
-  }
-}
-@keyframes carta-sale-izq {
-  to {
-    opacity: 0;
-    transform: translateX(-64px) scale(0.985);
-  }
-}
-@keyframes carta-sale-der {
-  to {
-    opacity: 0;
-    transform: translateX(64px) scale(0.985);
-  }
-}
-@keyframes ilus-sube {
-  from {
-    opacity: 0;
-    transform: translateY(14px) scale(0.97);
-  }
-}
-.carta__contenido {
-  display: grid;
-  grid-template-rows: 1fr auto;
-  min-width: 0;
 }
 .carta__ilus {
   display: grid;
   place-items: center;
-  padding: clamp(18px, 3vw, 40px);
+  padding: 18px 22px 0;
   background: linear-gradient(to bottom, #f1ead7, var(--superficie-clara));
 }
 .carta__ilus--salud,
@@ -225,45 +144,55 @@
 }
 .ilus {
   width: 100%;
-  max-width: 420px;
+  max-width: 460px;
+  max-height: 34vh;
   height: auto;
 }
 .carta__cuerpo {
   display: grid;
-  align-content: center;
-  gap: 12px;
-  padding: clamp(22px, 3.4vw, 48px) clamp(22px, 3.4vw, 48px) 12px;
+  align-content: start;
+  gap: 10px;
+  padding: 14px 26px 12px;
 }
 .carta__categoria {
   font-family: var(--f-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.12em;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--crema-oro);
 }
 .carta h2 {
-  font-size: clamp(1.6rem, 2.6vw, 2.4rem);
-  line-height: 1.15;
+  font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem);
   font-weight: 500;
+  line-height: 1.08;
   color: var(--crema-titulo);
+  text-wrap: balance;
 }
 .carta__texto {
-  font-size: clamp(1.0625rem, 1.35vw, 1.3rem);
-  line-height: 1.55;
   max-width: 34ch;
+  font-size: clamp(1.0625rem, 0.98rem + 0.35vw, 1.3125rem);
+  line-height: 1.55;
   color: var(--crema-texto);
+  text-wrap: pretty;
 }
 .carta__pie {
   display: grid;
-  gap: 8px;
-  padding: 14px clamp(22px, 3.4vw, 48px) clamp(18px, 2.4vw, 28px);
+  gap: 10px;
+  padding: 14px 26px 22px;
   border-top: 1px solid rgb(var(--tinta-rgb) / 0.08);
+}
+.carta__pie-fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
 }
 .carta__fuente {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 0.8125rem;
+  justify-self: start;
+  font-size: 0.875rem;
   color: var(--tinta-oscura-2);
   text-decoration: underline;
   text-decoration-color: rgb(var(--tinta-rgb) / 0.25);
@@ -275,17 +204,16 @@
   flex: none;
 }
 .carta__accion {
-  justify-self: start;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 40px;
-  padding: 0 14px;
+  min-height: 44px;
+  padding: 0 16px;
   border-radius: var(--r-pill);
   background: var(--crema-verde);
   color: var(--marfil);
   font-weight: 700;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   text-decoration: none;
   transition: transform var(--dur-press) var(--ease-rio);
 }
@@ -297,17 +225,107 @@
   height: 16px;
 }
 .carta__estado {
-  justify-self: start;
   font-family: var(--f-mono);
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--crema-oro);
 }
 
+/* Transición: la carta que sale se va hacia un lado; la nueva llega desde el otro y su contenido se asienta */
+.carta--sale {
+  z-index: 0;
+  pointer-events: none;
+  animation: 420ms cubic-bezier(0.4, 0, 0.6, 1) both;
+}
+.carta--hacia-izq {
+  animation-name: carta-sale-izq;
+}
+.carta--hacia-der {
+  animation-name: carta-sale-der;
+}
+.carta--entra {
+  z-index: 1;
+  animation: 620ms var(--ease-rio) both;
+}
+.carta--desde-der {
+  animation-name: carta-entra-der;
+}
+.carta--desde-izq {
+  animation-name: carta-entra-izq;
+}
+.carta--entra .ilus {
+  animation: ilus-asienta 760ms var(--ease-rio) 90ms both;
+}
+.carta--entra .carta__cuerpo > *,
+.carta--entra .carta__pie {
+  animation: texto-sube 560ms var(--ease-rio) both;
+}
+.carta--entra .carta__cuerpo > :nth-child(1) {
+  animation-delay: 140ms;
+}
+.carta--entra .carta__cuerpo > :nth-child(2) {
+  animation-delay: 200ms;
+}
+.carta--entra .carta__cuerpo > :nth-child(3) {
+  animation-delay: 260ms;
+}
+.carta--entra .carta__pie {
+  animation-delay: 320ms;
+}
+@keyframes carta-entra-der {
+  from {
+    opacity: 0;
+    transform: translateX(16%) rotate(0.8deg) scale(0.97);
+  }
+}
+@keyframes carta-entra-izq {
+  from {
+    opacity: 0;
+    transform: translateX(-16%) rotate(-0.8deg) scale(0.97);
+  }
+}
+@keyframes carta-sale-izq {
+  to {
+    opacity: 0;
+    transform: translateX(-18%) rotate(-1deg) scale(0.95);
+  }
+}
+@keyframes carta-sale-der {
+  to {
+    opacity: 0;
+    transform: translateX(18%) rotate(1deg) scale(0.95);
+  }
+}
+@keyframes ilus-asienta {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.92);
+  }
+}
+@keyframes texto-sube {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.visor__controles {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 18px;
+  margin-top: 2px;
+}
+.visor__progreso {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 14px;
+}
 .flecha {
-  width: 48px;
-  height: 48px;
+  width: 54px;
+  height: 54px;
   display: grid;
   place-items: center;
   border-radius: 50%;
@@ -317,7 +335,13 @@
   cursor: pointer;
   transition:
     transform var(--dur-press) var(--ease-rio),
-    border-color var(--dur-hover) var(--ease-rio);
+    border-color var(--dur-hover) var(--ease-rio),
+    opacity var(--dur-hover) var(--ease-rio);
+}
+.flecha--siguiente:not(:disabled) {
+  background: var(--crema-verde);
+  border-color: var(--crema-verde);
+  color: var(--marfil);
 }
 .flecha:hover:not(:disabled) {
   border-color: var(--crema-oro-trazo);
@@ -329,28 +353,25 @@
   opacity: 0.3;
   cursor: default;
 }
-.flecha {
-  box-shadow: 0 8px 20px -14px rgb(var(--crema-sombra-rgb) / 0.6);
-}
 .flecha svg {
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
 }
-.carrusel__cuenta {
+.visor__cuenta {
   font-family: var(--f-mono);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   color: var(--tinta-oscura-2);
 }
-.carrusel__cuenta strong {
+.visor__cuenta strong {
   color: var(--tinta-oscura);
 }
-.carrusel__barra {
+.visor__barra {
   height: 3px;
   border-radius: 2px;
   background: rgb(var(--tinta-rgb) / 0.1);
   overflow: hidden;
 }
-.carrusel__barra span {
+.visor__barra span {
   display: block;
   height: 100%;
   background: var(--crema-oro-trazo);
@@ -401,42 +422,57 @@
   opacity: 1;
 }
 
+@media (min-width: 900px) {
+  /* Escritorio: ilustración a la izquierda, idea a la derecha */
+  .carta {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    grid-template-areas:
+      'ilus cuerpo'
+      'ilus pie';
+  }
+  .carta__ilus {
+    grid-area: ilus;
+    padding: 36px;
+    background: linear-gradient(135deg, #f1ead7, #f6f1e3);
+  }
+  .carta__ilus--salud,
+  .carta__ilus--prevencion {
+    background: linear-gradient(135deg, #f2e6d4, #f7efe2);
+  }
+  .carta__ilus--agua,
+  .carta__ilus--naturaleza {
+    background: linear-gradient(135deg, #e3ece6, #eef3ec);
+  }
+  .ilus {
+    max-height: 52vh;
+  }
+  .carta__cuerpo {
+    grid-area: cuerpo;
+    align-content: center;
+    gap: 16px;
+    padding: 44px 48px 20px;
+  }
+  .carta__pie {
+    grid-area: pie;
+    padding: 18px 48px 32px;
+  }
+}
 @media (max-width: 899px) {
   .informate {
     padding-top: calc(var(--header-alto) + 28px);
   }
-  /* En celular la carta usa todo el ancho; flechas y progreso van debajo, al alcance del pulgar. */
-  .visor {
-    grid-template-columns: 48px minmax(0, 1fr) 48px;
-    grid-template-areas:
-      'izq progreso der'
-      'marco marco marco';
-    column-gap: 12px;
-  }
-  .visor__marco {
-    min-height: 0;
-  }
   .carta {
-    grid-template-columns: 1fr;
-    border-radius: 24px;
-  }
-  .carta__ilus {
-    padding: 16px 24px 0;
-  }
-  .ilus {
-    max-width: 300px;
-  }
-  .carta__texto {
-    max-width: none;
+    min-height: 0;
   }
   .visor__progreso {
     grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 8px;
   }
-  .carrusel__barra {
-    display: none;
-  }
-  .carrusel__cuenta {
-    text-align: center;
+  .visor__barra {
+    width: 100%;
+    max-width: 180px;
   }
   .planta {
     width: 120px;
@@ -444,32 +480,17 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  /* Sin desplazamientos: solo un fundido breve entre cartas. */
-  .carta--entra.carta--dirDer,
-  .carta--entra.carta--dirIzq {
-    animation: carta-funde-entra 200ms linear both;
-  }
-  .carta--sale.carta--dirDer,
-  .carta--sale.carta--dirIzq {
-    animation: carta-funde-sale 200ms linear both;
-  }
-  .carta--entra .ilus {
-    animation: none;
-  }
   .planta__tallo,
   .planta__hoja,
   .planta__flor,
-  .carrusel__barra span {
+  .visor__barra span {
     transition: none;
   }
-}
-@keyframes carta-funde-entra {
-  from {
-    opacity: 0;
-  }
-}
-@keyframes carta-funde-sale {
-  to {
-    opacity: 0;
+  .carta--entra,
+  .carta--sale,
+  .carta--entra .ilus,
+  .carta--entra .carta__cuerpo > *,
+  .carta--entra .carta__pie {
+    animation: none;
   }
 }

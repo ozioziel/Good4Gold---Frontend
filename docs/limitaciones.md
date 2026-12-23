@@ -21,3 +21,11 @@
 - **Caché de Cloudflare.** En el despliegue público, Cloudflare guarda `sw.js` por 4 horas: hay que configurar una regla para respetar los encabezados del origen.
 - **Contenido editorial.** Los textos de las cartas de Infórmate son borradores pendientes de revisión con especialistas y con la autoridad sanitaria.
 - **Idiomas.** Por ahora solo hay español. Los idiomas originarios y el audio son una ampliación prevista, a revisar con las comunidades.
+
+## Lo que la plataforma no afirma
+
+- Que una comunidad, un río o un tramo esté contaminado.
+- Que el agua de un lugar sea potable.
+- Que una votación, una foto o un color del agua indiquen mercurio.
+- Que la plataforma reduzca la exposición o mejore la salud: eso solo se puede afirmar midiéndolo.
+- Que las donaciones de la demostración muevan dinero real: todo ocurre en testnet.
